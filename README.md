@@ -13,7 +13,6 @@
 [![Download Android APK](https://img.shields.io/badge/Download-Android%20APK%20(v2.1.1)-0284c7?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mjb4khshi/sarvestan/releases/latest/download/sarvestan.apk)
 [![Download Chrome Extension](https://img.shields.io/badge/Download-Chrome%20Extension%20(ZIP)-6366f1?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/mjb4khshi/sarvestan/releases/latest/download/sarvestan-extension.zip)
 [![Web App PWA](https://img.shields.io/badge/Web%20App-PWA%20Online-0f172a?style=for-the-badge&logo=pwa&logoColor=white)](https://mjb4khshi.github.io/sarvestan/?web=1)
-[![GitHub Releases](https://img.shields.io/badge/Releases-v2.1.1%20Tehran-22c55e?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mjb4khshi/sarvestan/releases/latest)
 
 <br/>
 
@@ -147,6 +146,27 @@ npm run dev
 npm run build
 ```
 
+### اجرا و بیلد نسخهٔ اندروید (`sarvestan-android/`)
+
+پروژهٔ اندروید به صورت مجزا و بر پایهٔ Capacitor 7 در مسیر `sarvestan-android/` قرار دارد و وابستگیهای خودش را دارد:
+
+```bash
+cd sarvestan-android
+
+# نصب وابستگیها
+npm install
+
+# اجرای وبسرور توسعه (برای توسعهٔ رابط کاربری)
+npm run dev
+
+# بیلد نسخهٔ وب که Capacitor از آن برای اندروید استفاده میکند
+npm run build
+```
+
+در صورت بروز خطای شبکهای هنگام دریافت وابستگیهای Gradle (مثلاً پاسخ ۴۰۴ از `dl.google.com`)، یک اسکریپت کمکی در مسیر `scripts/android-mirrors.init.gradle` برای استفاده از آینههای Aliyun به عنوان مخزن جایگزین Gradle موجود است؛ این اسکریپت را میتوان هنگام اجرای Gradle با فلگ `--init-script` به بیلد پاس داد، بدون نیاز به تغییر فایلهای پروژه.
+
+> توجه: این مخزن هنوز فایل APK امضاشده یا نسخهٔ ریلیز رسمی منتشر نکرده است؛ دستورات بالا صرفاً برای بیلد محلی (local build) توسط توسعهدهندگان هستند.
+
 ---
 
 ## قدردانی و همراهان
@@ -171,7 +191,7 @@ npm run build
   </a>
   <br/>
   <br/>
-  <b>طراحی و توسعه توسط</b><br/>
+  <b>طراحی و توسعه پروژهٔ اصلی سروستان توسط</b><br/>
   <a href="https://github.com/mjb4khshi"><strong>محمدجواد بخشی ایرج (@mjb4khshi)</strong></a><br/>
   <span style="font-size: 12px; opacity: 0.8;">دبیر شورای هماهنگی سروستان • دانشگاه صنعتی خواجه نصیرالدین طوسی</span>
   <br/>
