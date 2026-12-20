@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "سروستان | Sarvestan - افزونه هوشمند سامانه‌های دانشگاهی",
-  "version": "2.1.1",
+  "version": "0.1.0",
+  "version_name": "0.1.0-beta",
   "description": "داشبورد مدرن، هوشمند و سریع سامانه‌های بهستان و گلستان دانشگاه‌ها (خواجه نصیر، امیرکبیر، بهشتی، تهران، علم و صنعت) با دیزاین‌سیستم سرو",
   "author": "MJ",
   "icons": {
@@ -37,7 +38,8 @@
     "*://ems2.ut.ac.ir/*",
     "*://ems1.ut.ac.ir/*",
     "*://*.iust.ac.ir/*",
-    "*://golestan.iust.ac.ir/*"
+    "*://golestan.iust.ac.ir/*",
+    "https://eduportal.shahed.ac.ir/*"
   ],
   "content_scripts": [
     {
@@ -52,7 +54,8 @@
         "*://ems2.ut.ac.ir/*",
         "*://ems1.ut.ac.ir/*",
         "*://*.iust.ac.ir/*",
-        "*://golestan.iust.ac.ir/*"
+        "*://golestan.iust.ac.ir/*",
+        "https://eduportal.shahed.ac.ir/*"
       ],
       "js": [
         "behestanInterceptor.js"
@@ -73,7 +76,8 @@
         "*://ems2.ut.ac.ir/*",
         "*://ems1.ut.ac.ir/*",
         "*://*.iust.ac.ir/*",
-        "*://golestan.iust.ac.ir/*"
+        "*://golestan.iust.ac.ir/*",
+        "https://eduportal.shahed.ac.ir/*"
       ],
       "js": [
         "contentScript.js"
@@ -109,7 +113,8 @@
         "*://ems2.ut.ac.ir/*",
         "*://ems1.ut.ac.ir/*",
         "*://*.iust.ac.ir/*",
-        "*://golestan.iust.ac.ir/*"
+        "*://golestan.iust.ac.ir/*",
+        "https://eduportal.shahed.ac.ir/*"
       ]
     }
   ]

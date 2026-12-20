@@ -145,6 +145,12 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "title=سروستان نگارش ${VERSION}" >> "$GITHUB_OUTPUT"
+          if [[ "$TAG" == *-beta* || "$TAG" == *-alpha* || "$TAG" == *-rc* ]]; then
+            PRERELEASE="true"
+          else
+            PRERELEASE="false"
+          fi
+          echo "prerelease=${PRERELEASE}" >> "$GITHUB_OUTPUT"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -153,7 +159,7 @@ jobs:
           name: ${{ steps.release_meta.outputs.title }}
           body_path: RELEASE_NOTES.md
           draft: false
-          prerelease: false
+          prerelease: ${{ steps.release_meta.outputs.prerelease }}
           make_latest: true
           files: |
             dist-artifacts/sarvestan.apk
