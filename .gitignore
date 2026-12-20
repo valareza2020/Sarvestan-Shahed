@@ -34,6 +34,7 @@ sarvestan-extension.zip
 *.pem
 *.p12
 **/keystore/
+*.b64
 
 # Scratch, inspection, dump, and local test scripts — NEVER commit
 scratch_*

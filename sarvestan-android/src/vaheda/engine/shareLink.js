@@ -146,7 +146,7 @@ export function buildVahedaShareUrl(payload) {
   return {
     token,
     webUrl: `${baseWeb}?vahedaShare=${token}`,
-    deepLinkUrl: `sarvestan://vaheda-share?data=${token}`,
+    deepLinkUrl: `sarvestan-shahed://vaheda-share?data=${token}`,
   };
 }
 

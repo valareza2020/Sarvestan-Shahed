@@ -2,8 +2,8 @@
 <resources>
     <string name="app_name">Sarvestan</string>
     <string name="title_activity_main">Sarvestan</string>
-    <string name="package_name">ir.mjb4khshi.sarvestan.kntu</string>
-    <string name="custom_url_scheme">ir.mjb4khshi.sarvestan.kntu</string>
+    <string name="package_name">ir.valareza.sarvestan.shahed</string>
+    <string name="custom_url_scheme">sarvestan-shahed</string>
     
     <string name="widget_combo_name">سروستان: ویجت جامع (۴×۲)</string>
     <string name="widget_combo_desc">ویجت جامع سروستان (کلاس بعدی، امتحان و معدل)</string>

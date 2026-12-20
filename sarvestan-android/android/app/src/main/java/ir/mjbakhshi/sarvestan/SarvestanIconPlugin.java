@@ -144,17 +144,17 @@ public class SarvestanIconPlugin extends Plugin {
 
             int color = Color.parseColor(colorHex);
 
-            Intent scheduleIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("sarvestan://shortcut/schedule"))
+            Intent scheduleIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("sarvestan-shahed://shortcut/schedule"))
                 .setPackage(context.getPackageName())
                 .setClass(context, MainActivity.class)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
-            Intent behestanIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("sarvestan://shortcut/behestan"))
+            Intent behestanIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("sarvestan-shahed://shortcut/behestan"))
                 .setPackage(context.getPackageName())
                 .setClass(context, MainActivity.class)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
-            Intent vcIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("sarvestan://shortcut/vc"))
+            Intent vcIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("sarvestan-shahed://shortcut/vc"))
                 .setPackage(context.getPackageName())
                 .setClass(context, MainActivity.class)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);

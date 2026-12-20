@@ -10,7 +10,7 @@
             android:action="android.intent.action.VIEW"
             android:targetPackage="ir.mjbakhshi.sarvestan"
             android:targetClass="ir.mjbakhshi.sarvestan.MainActivity"
-            android:data="sarvestan://shortcut/schedule" />
+            android:data="sarvestan-shahed://shortcut/schedule" />
     </shortcut>
     <shortcut
         android:shortcutId="behestan"
@@ -22,7 +22,7 @@
             android:action="android.intent.action.VIEW"
             android:targetPackage="ir.mjbakhshi.sarvestan"
             android:targetClass="ir.mjbakhshi.sarvestan.MainActivity"
-            android:data="sarvestan://shortcut/behestan" />
+            android:data="sarvestan-shahed://shortcut/behestan" />
     </shortcut>
     <shortcut
         android:shortcutId="vc"
@@ -34,6 +34,6 @@
             android:action="android.intent.action.VIEW"
             android:targetPackage="ir.mjbakhshi.sarvestan"
             android:targetClass="ir.mjbakhshi.sarvestan.MainActivity"
-            android:data="sarvestan://shortcut/vc" />
+            android:data="sarvestan-shahed://shortcut/vc" />
     </shortcut>
 </shortcuts>

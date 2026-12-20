@@ -22,8 +22,8 @@ export default function FeedModal({ post, isOpen, onClose }) {
     if (!currentPost?.actionUrl) return;
     if (currentPost.actionUrl.startsWith('http')) {
       window.open(currentPost.actionUrl, '_blank');
-    } else if (currentPost.actionUrl.startsWith('sarvestan://')) {
-      const target = currentPost.actionUrl.replace('sarvestan://', '');
+    } else if (currentPost.actionUrl.startsWith('sarvestan-shahed://')) {
+      const target = currentPost.actionUrl.replace('sarvestan-shahed://', '');
       window.dispatchEvent(new CustomEvent('sarvShortcut', { detail: target }));
       onClose();
     }
