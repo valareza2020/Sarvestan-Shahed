@@ -1,0 +1,85 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.apk
+*.aab
+scratch/
+**/scratch/
+
+# Private / sensitive HAR files, student datasets, and personal dumps — NEVER commit
+*.har
+**/*.har
+HAR/
+**/HAR/
+parse_grades.js
+.behestan-session.json
+*.session.json
+**/dev-data/
+**/devDataset.*
+**/devCurriculumReport.*
+mockup.png
+scripts/*
+!scripts/pack-extension.ps1
+!scripts/sync-extension-parsers.mjs
+package/
+sarvestan-extension.zip
+
+# Keystores, Certificates & Signing Keys — NEVER commit
+*.jks
+*.keystore
+*.key
+*.cert
+*.pem
+*.p12
+**/keystore/
+
+# Scratch, inspection, dump, and local test scripts — NEVER commit
+scratch_*
+**/scratch_*
+check_*
+**/check_*
+dump*
+**/dump*
+inspect*
+**/inspect*
+find_reports.*
+test_*.mjs
+test_*.js
+test_*.cjs
+**/test_*.mjs
+**/test_*.js
+**/test_*.cjs
+analyze_*
+**/analyze_*
+payload.json
+**/payload.json
+
+# Logs & Environment
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Local notes / prompts / temp assets — never commit
+FIX_LOG.md
+**/PROMPT-*.md
+**/PROMPT-*.txt
+**/Instagram Story*
+*.xd
+
+# Package archives
+*.tgz
+!sarv-ui-0.3.1.tgz
+
+# Editor & IDE & Loose assets
+.vscode/
+.idea/
+*.swp
+*.swo
+*.xd
+/social profile.png
+banners/
+**/banners/

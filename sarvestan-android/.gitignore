@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.apk
+*.aab
+
+# Capacitor generated assets & plugins
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+android/capacitor-cordova-android-plugins/
+
+# Android build outputs & local config
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/*.jar
+android/*.pom
+android/*.module
+!android/gradle/wrapper/gradle-wrapper.jar
+android/keystore/
+android/*keystore*
+*.jks
+*.keystore
+*.key
+*.cert
+*.pem
+*.p12
+
+# Sensitive scripts, HAR files, auth tokens, student datasets and behestan dumps
+.behestan-session.json
+*.session.json
+.iust-debug/
+scripts/
+public/dev-data/
+*.har
+**/*.har
+src/data/devDataset.*
+src/data/devCurriculumReport.*
+**/devDataset.*
+**/devCurriculumReport.*
+inspect_har_reports.mjs
+test_*.mjs
+test_*.js
+scratch_*
+**/scratch_*
+check_*
+**/check_*
+dump*
+**/dump*
+
+# Environment & Logs
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.xd
+.idea/
+.vscode/
+banners/
+**/banners/

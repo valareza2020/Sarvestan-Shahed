@@ -1,0 +1,482 @@
+@import "tailwindcss";
+@import "sarv-ui/sarv.css";
+@import "./sarv-themes.css";
+@import "./khajeyab/khajeyab.css";
+@plugin "sarv-ui";
+
+@font-face {
+  font-family: 'Arad';
+  src: url('/fonts/AradVF.woff2') format('woff2-variations'),
+       url('/fonts/AradVF.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arad';
+  src: url('/fonts/Arad-BlackDots2.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arad';
+  src: url('/fonts/Arad-ExtraBoldDots2.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arad';
+  src: url('/fonts/Arad-BoldDots2.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arad';
+  src: url('/fonts/Arad-SemiBoldDots2.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arad';
+  src: url('/fonts/Arad-MediumDots2.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arad';
+  src: url('/fonts/Arad-RegularDots2.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arad';
+  src: url('/fonts/Arad-LightDots2.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-arad: 'Arad', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html, body {
+    font-variation-settings: 'DSTY' 2;
+  }
+
+  /* تم‌های غیرِ شارپ: گِرد — هماهنگ با دسکتاپ سرو */
+  html:not([datatheme*="sharp"]) {
+    --theme-radius-card: 1.15rem !important;
+    --theme-radius-button: 0.85rem !important;
+    --theme-radius-input: 0.85rem !important;
+  }
+
+  [datatheme*="sharp"] {
+    --theme-radius-card: 0 !important;
+    --theme-radius-button: 0 !important;
+    --theme-radius-input: 0 !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body, #root {
+    min-height: 100%;
+  }
+
+  html, body, div, span, h1, h2, h3, h4, h5, h6, p, a,
+  input, textarea, button, select, option, table, th, td, kbd {
+    font-family: var(--font-arad) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--theme-color-base-content, currentColor);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--theme-color-base, #0a0a0c);
+    color: var(--theme-color-base-content, #f8fafc);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    letter-spacing: -0.015em;
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+@layer components {
+  .sarv-card {
+    background: color-mix(in oklab, var(--theme-color-base-500, #141414) 18%, var(--theme-color-base, #000000));
+    border: 1px solid color-mix(in oklab, var(--theme-color-base-500, #2c2c2c) 55%, transparent);
+    border-radius: var(--radius-card, 1.25rem);
+    color: var(--theme-color-base-content);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* حتی در تم‌های پرشین (غیر شارپ) کارت گرد باشد — مثل دسکتاپ */
+  [datatheme="persian-dark"] .sarv-card,
+  [datatheme="persian-light"] .sarv-card {
+    border-radius: 1.15rem;
+  }
+
+  [datatheme*="sharp"] .sarv-card {
+    border-radius: 0 !important;
+  }
+
+  [data-privacy="true"] .sarv-privacy {
+    filter: blur(6px);
+    user-select: none;
+    transition: filter 0.2s ease;
+  }
+
+  .sarv-card-hover:hover {
+    border-color: color-mix(in oklab, var(--theme-color-primary, #0066a4) 45%, transparent);
+    box-shadow: 0 12px 28px -14px color-mix(in oklab, var(--theme-color-primary, #0066a4) 35%, transparent);
+  }
+
+  .sarv-card h1,
+  .sarv-card h2,
+  .sarv-card h3,
+  .sarv-card h4,
+  .sarv-card h5,
+  .sarv-card h6 {
+    color: var(--theme-color-base-content) !important;
+  }
+
+  /* Segmented control matching main Sarv dashboard */
+  .sarv-seg {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: var(--theme-radius-button, 0.85rem);
+    background: color-mix(in oklab, var(--theme-color-base-500, #222) 30%, transparent);
+    border: 1px solid color-mix(in oklab, var(--theme-color-base-500, #333) 45%, transparent);
+  }
+  .sarv-seg > button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .sarv-chip {
+    background: color-mix(in oklab, var(--chip-color, var(--theme-color-primary, #0066a4)) 12%, var(--theme-color-base, #000000));
+    border: 1px solid color-mix(in oklab, var(--chip-color, var(--theme-color-primary, #0066a4)) 30%, transparent);
+    border-radius: var(--theme-radius-card, 0.875rem);
+    transition: all 0.2s ease;
+  }
+
+  .sarv-chip-primary   { --chip-color: var(--theme-color-primary); }
+  .sarv-chip-success   { --chip-color: var(--theme-color-success); }
+  .sarv-chip-info      { --chip-color: var(--theme-color-info); }
+  .sarv-chip-secondary { --chip-color: var(--theme-color-secondary); }
+  .sarv-chip-accent    { --chip-color: var(--theme-color-accent); }
+  .sarv-chip-warn      { --chip-color: var(--theme-color-warn); }
+  .sarv-chip-danger    { --chip-color: var(--theme-color-danger); }
+  .sarv-chip-neutral   { --chip-color: var(--theme-color-neutral); }
+
+  .chip-primary   { --chip-color: var(--theme-color-primary); }
+  .chip-success   { --chip-color: var(--theme-color-success); }
+  .chip-info      { --chip-color: var(--theme-color-info); }
+  .chip-secondary { --chip-color: var(--theme-color-secondary); }
+  .chip-accent    { --chip-color: var(--theme-color-accent); }
+  .chip-warn      { --chip-color: var(--theme-color-warn); }
+  .chip-danger    { --chip-color: var(--theme-color-danger); }
+  .chip-neutral   { --chip-color: var(--theme-color-neutral); }
+
+  .mobile-shell {
+    width: min(100%, 430px);
+    margin-inline: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* بهینه‌سازی دسکتاپ — همان کلیت لی‌اوت، فقط عرض هوشمندتر (بدون تغییر استایل) */
+  @media (min-width: 768px) {
+    .mobile-shell { width: min(100%, 560px); }
+  }
+  /* دسکتاپ با سایدبار: شل به‌صورت آیتم فِلکس فضای باقی را می‌گیرد — بدون سرریز و فشرده‌شدگی */
+  @media (min-width: 1024px) {
+    .mobile-shell {
+      width: auto;
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 1080px;
+    }
+  }
+
+  .mobile-pad-bottom {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .glass-nav {
+    background: color-mix(in oklab, var(--theme-color-base, #000) 97%, transparent);
+    border-top: 1px solid color-mix(in oklab, var(--theme-color-base-500, #222) 55%, transparent);
+  }
+
+  .content-visibility-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 80px;
+  }
+
+  .sarv-glow-primary {
+    box-shadow: 0 0 28px -6px color-mix(in oklab, var(--theme-color-primary) 40%, transparent);
+  }
+  .sarv-glow-accent {
+    box-shadow: 0 0 28px -6px color-mix(in oklab, var(--theme-color-accent) 40%, transparent);
+  }
+  .sarv-glow-info {
+    box-shadow: 0 0 28px -6px color-mix(in oklab, var(--theme-color-info) 40%, transparent);
+  }
+
+  .color-wash-primary { background: color-mix(in oklab, var(--theme-color-primary) 14%, transparent); }
+  .color-wash-success { background: color-mix(in oklab, var(--theme-color-success) 14%, transparent); }
+  .color-wash-info { background: color-mix(in oklab, var(--theme-color-info) 14%, transparent); }
+  .color-wash-warn { background: color-mix(in oklab, var(--theme-color-warn) 14%, transparent); }
+  .color-wash-danger { background: color-mix(in oklab, var(--theme-color-danger) 14%, transparent); }
+  .color-wash-accent { background: color-mix(in oklab, var(--theme-color-accent) 14%, transparent); }
+  .color-wash-secondary { background: color-mix(in oklab, var(--theme-color-secondary) 14%, transparent); }
+
+  /* توکن‌های رنگی پویا و ری‌اکتیو سرو — با تغییر تم زنده عوض می‌شوند */
+  .text-primary { color: var(--theme-color-primary) !important; }
+  .bg-primary { background-color: var(--theme-color-primary) !important; }
+  .border-primary { border-color: var(--theme-color-primary) !important; }
+  .bg-primary-soft { background-color: color-mix(in oklab, var(--theme-color-primary) 14%, transparent) !important; }
+  .border-primary-soft { border-color: color-mix(in oklab, var(--theme-color-primary) 32%, transparent) !important; }
+
+  .text-success { color: var(--theme-color-success) !important; }
+  .bg-success { background-color: var(--theme-color-success) !important; }
+  .border-success { border-color: var(--theme-color-success) !important; }
+  .bg-success-soft { background-color: color-mix(in oklab, var(--theme-color-success) 14%, transparent) !important; }
+  .border-success-soft { border-color: color-mix(in oklab, var(--theme-color-success) 32%, transparent) !important; }
+
+  .text-secondary { color: var(--theme-color-secondary) !important; }
+  .bg-secondary { background-color: var(--theme-color-secondary) !important; }
+  .border-secondary { border-color: var(--theme-color-secondary) !important; }
+  .bg-secondary-soft { background-color: color-mix(in oklab, var(--theme-color-secondary) 14%, transparent) !important; }
+  .border-secondary-soft { border-color: color-mix(in oklab, var(--theme-color-secondary) 32%, transparent) !important; }
+
+  .text-accent { color: var(--theme-color-accent) !important; }
+  .bg-accent { background-color: var(--theme-color-accent) !important; }
+  .border-accent { border-color: var(--theme-color-accent) !important; }
+  .bg-accent-soft { background-color: color-mix(in oklab, var(--theme-color-accent) 14%, transparent) !important; }
+  .border-accent-soft { border-color: color-mix(in oklab, var(--theme-color-accent) 32%, transparent) !important; }
+
+  .text-warn, .text-warning { color: var(--theme-color-warn) !important; }
+  .bg-warn, .bg-warning { background-color: var(--theme-color-warn) !important; }
+  .border-warn, .border-warning { border-color: var(--theme-color-warn) !important; }
+  .bg-warn-soft, .bg-warning-soft { background-color: color-mix(in oklab, var(--theme-color-warn) 14%, transparent) !important; }
+  .border-warn-soft, .border-warning-soft { border-color: color-mix(in oklab, var(--theme-color-warn) 32%, transparent) !important; }
+
+  .text-info { color: var(--theme-color-info) !important; }
+  .bg-info { background-color: var(--theme-color-info) !important; }
+  .border-info { border-color: var(--theme-color-info) !important; }
+  .bg-info-soft { background-color: color-mix(in oklab, var(--theme-color-info) 14%, transparent) !important; }
+  .border-info-soft { border-color: color-mix(in oklab, var(--theme-color-info) 32%, transparent) !important; }
+
+  .text-danger { color: var(--theme-color-danger) !important; }
+  .bg-danger { background-color: var(--theme-color-danger) !important; }
+  .border-danger { border-color: var(--theme-color-danger) !important; }
+  .bg-danger-soft { background-color: color-mix(in oklab, var(--theme-color-danger) 14%, transparent) !important; }
+  .border-danger-soft { border-color: color-mix(in oklab, var(--theme-color-danger) 32%, transparent) !important; }
+
+  .text-primary-content { color: var(--theme-color-primary-content, #ffffff) !important; }
+  .text-secondary-content { color: var(--theme-color-secondary-content, #ffffff) !important; }
+  .text-accent-content { color: var(--theme-color-accent-content, #ffffff) !important; }
+  .text-success-content { color: var(--theme-color-success-content, #ffffff) !important; }
+  .text-warn-content { color: var(--theme-color-warn-content, #ffffff) !important; }
+  .text-danger-content { color: var(--theme-color-danger-content, #ffffff) !important; }
+  .text-info-content { color: var(--theme-color-info-content, #ffffff) !important; }
+
+  /* حذف فلش‌ها و بالا پایین پیش‌فرض مرورگر در فیلدهای عددی */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield !important;
+  }
+
+  /* 🌿 استایل و انیمیشن رسمی چک‌باکس سرو (Sarv UI Checkbox) */
+  .checkbox {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--cb-size, 1.25rem);
+    height: var(--cb-size, 1.25rem);
+    border-radius: var(--theme-radius-checkbox, 40%);
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+    transition: box-shadow 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+  }
+
+  .checkbox input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    appearance: none;
+    cursor: pointer;
+    opacity: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+  }
+
+  .checkbox::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    z-index: 1;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 0 0px currentColor;
+  }
+
+  .checkbox:not(:has(input:checked)) {
+    box-shadow: inset 0 0 0 2px var(--theme-color-base-500, #333);
+  }
+
+  .checkbox:not(:has(input:checked)):hover {
+    background-color: var(--theme-color-base-500, #222);
+  }
+
+  .checkbox:has(input:focus-visible) {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--theme-color-base-500), 0 0 0 3px color-mix(in oklab, currentColor 40%, transparent);
+  }
+
+  .checkbox:has(input:checked) {
+    background-color: var(--theme-color-base-500, #222);
+  }
+
+  .checkbox:has(input:checked)::after {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0px currentColor;
+  }
+
+  .checkbox:has(input:checked):hover::after {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 4px currentColor;
+  }
+
+  .checkbox-icon {
+    position: absolute;
+    z-index: 2;
+    width: 75%;
+    height: 75%;
+    pointer-events: none;
+  }
+
+  .checkbox-icon path,
+  .checkbox-icon line,
+  .checkbox-icon polyline {
+    stroke-width: 2.5;
+    fill: none;
+    stroke: var(--theme-color-primary-content, #ffffff);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    transition: stroke-dashoffset 0.4s cubic-bezier(0.65, 0, 0.45, 1);
+  }
+
+  .checkbox:has(input:checked) .checkbox-icon path,
+  .checkbox:has(input:checked) .checkbox-icon line,
+  .checkbox:has(input:checked) .checkbox-icon polyline {
+    stroke-dashoffset: 0;
+    transition-delay: 0.1s;
+  }
+
+  .checkbox:not(:has(input:checked)) .checkbox-icon path,
+  .checkbox:not(:has(input:checked)) .checkbox-icon line,
+  .checkbox:not(:has(input:checked)) .checkbox-icon polyline {
+    stroke-dashoffset: 200;
+  }
+
+  .checkbox-primary { color: var(--theme-color-primary) !important; }
+  .checkbox-secondary { color: var(--theme-color-secondary) !important; }
+  .checkbox-accent { color: var(--theme-color-accent) !important; }
+  .checkbox-success { color: var(--theme-color-success) !important; }
+  .checkbox-warn { color: var(--theme-color-warn) !important; }
+  .checkbox-danger { color: var(--theme-color-danger) !important; }
+  .checkbox-info { color: var(--theme-color-info) !important; }
+}
+
+
+/* کنترل سطح انیمیشن و صرفه‌جویی باتری (۰: حداقل انیمیشن، ۱: متوازن، ۲: کامل) */
+html[data-anim-level="0"] *,
+html[data-anim-level="0"] *::before,
+html[data-anim-level="0"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-anim-level="1"] {
+  --anim-transition-duration: 150ms;
+}
+
+[datatheme="tehran"] .sarv-card,
+[data-theme="tehran"] .sarv-card {
+  background: #ffffff !important;
+  border-top-color: rgba(0, 48, 73, 0.12) !important;
+  border-bottom-color: rgba(0, 48, 73, 0.12) !important;
+  border-left-color: rgba(0, 48, 73, 0.12) !important;
+  box-shadow: 0 4px 18px -4px rgba(0, 48, 73, 0.08) !important;
+}
+
+/* کارت‌های امضای سروستان با لبه گرد و نوار رنگی ۴ پیکسلی در سمت راست */
+.sarv-card.border-r-4,
+.border-r-4 {
+  border-right-width: 4px !important;
+}
+.sarv-card.border-r-primary,   .border-r-primary   { border-right-color: var(--theme-color-primary, #0066a4) !important; }
+.sarv-card.border-r-success,   .border-r-success   { border-right-color: var(--theme-color-success, #46c93a) !important; }
+.sarv-card.border-r-info,      .border-r-info      { border-right-color: var(--theme-color-info, #00a594) !important; }
+.sarv-card.border-r-secondary, .border-r-secondary { border-right-color: var(--theme-color-secondary, #d88f58) !important; }
+.sarv-card.border-r-accent,    .border-r-accent    { border-right-color: var(--theme-color-accent, #fe28a2) !important; }
+.sarv-card.border-r-warn,      .border-r-warn      { border-right-color: var(--theme-color-warn, #ffba00) !important; }
+.sarv-card.border-r-danger,    .border-r-danger    { border-right-color: var(--theme-color-danger, #ff4757) !important; }
+
+@keyframes sarvTabInNext {
+  from { opacity: 0.4; transform: translate3d(-18px, 0, 0); }
+  to   { opacity: 1;   transform: none; }
+}
+@keyframes sarvTabInPrev {
+  from { opacity: 0.4; transform: translate3d(18px, 0, 0); }
+  to   { opacity: 1;   transform: none; }
+}
+.sarv-tab-in-next { animation: sarvTabInNext 0.17s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.sarv-tab-in-prev { animation: sarvTabInPrev 0.17s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
